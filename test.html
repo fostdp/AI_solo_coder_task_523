@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>无人机算法测试套件</title>
+    <link rel="stylesheet" href="test.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧪 无人机路径规划与避障算法测试套件</h1>
+            <div class="test-controls">
+                <button id="runAllBtn" class="btn btn-primary">▶ 运行所有测试</button>
+                <button id="stopBtn" class="btn btn-danger" disabled>⏹ 停止测试</button>
+                <button id="exportBtn" class="btn btn-secondary">📊 导出报告</button>
+            </div>
+        </header>
+
+        <div class="test-area">
+            <div class="test-visualization">
+                <h3>测试可视化</h3>
+                <canvas id="testCanvas" width="800" height="500"></canvas>
+                <div class="test-info">
+                    <div class="info-item">
+                        <span class="label">当前测试:</span>
+                        <span id="currentTest" class="value">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">测试进度:</span>
+                        <span id="testProgress" class="value">0/0</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">耗时:</span>
+                        <span id="testTime" class="value">0ms</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="test-results">
+                <h3>测试结果</h3>
+                
+                <div class="test-category">
+                    <h4>📏 最短路径算法测试</h4>
+                    <div id="pathTests" class="test-list"></div>
+                </div>
+
+                <div class="test-category">
+                    <h4>🚧 动态避障算法测试</h4>
+                    <div id="obstacleTests" class="test-list"></div>
+                </div>
+
+                <div class="test-category">
+                    <h4>🤝 多机协同策略测试</h4>
+                    <div id="coopTests" class="test-list"></div>
+                </div>
+
+                <div class="summary-card">
+                    <h4>📊 测试总结</h4>
+                    <div class="summary-stats">
+                        <div class="stat">
+                            <span class="stat-label">总测试数:</span>
+                            <span id="totalTests" class="stat-value">0</span>
+                        </div>
+                        <div class="stat passed">
+                            <span class="stat-label">通过:</span>
+                            <span id="passedTests" class="stat-value">0</span>
+                        </div>
+                        <div class="stat failed">
+                            <span class="stat-label">失败:</span>
+                            <span id="failedTests" class="stat-value">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">通过率:</span>
+                            <span id="passRate" class="stat-value">0%</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">平均耗时:</span>
+                            <span id="avgTime" class="stat-value">0ms</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="test.js"></script>
+</body>
+</html>

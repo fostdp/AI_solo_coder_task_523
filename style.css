@@ -1,0 +1,556 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #fff;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    background: linear-gradient(90deg, #00d4ff, #7b2ff7, #f100a6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.stat-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px 20px;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+}
+
+.stat-item .label {
+    color: #aaa;
+    margin-right: 8px;
+}
+
+.stat-item .value {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #00d4ff;
+}
+
+.game-area {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.canvas-container {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    background: #0f172a;
+}
+
+#gameCanvas {
+    display: block;
+    background: linear-gradient(135deg, #1a1a2e 0%, #0f172a 100%);
+    cursor: crosshair;
+}
+
+.control-panel {
+    width: 300px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.control-panel::-webkit-scrollbar {
+    width: 6px;
+}
+
+.control-panel::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 3px;
+}
+
+.control-panel::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+}
+
+.control-panel h2 {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #00d4ff;
+}
+
+.control-section {
+    margin-bottom: 20px;
+}
+
+.control-section h3 {
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    color: #aaa;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 5px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    width: 100%;
+    text-align: center;
+}
+
+.status-badge.planning {
+    background: linear-gradient(135deg, #4caf50, #45a049);
+    color: #fff;
+}
+
+.status-badge.flying {
+    background: linear-gradient(135deg, #ff9800, #f57c00);
+    color: #fff;
+    animation: pulse 1.5s infinite;
+}
+
+.status-badge.completed {
+    background: linear-gradient(135deg, #2196f3, #1976d2);
+    color: #fff;
+}
+
+.status-badge.failed {
+    background: linear-gradient(135deg, #f44336, #d32f2f);
+    color: #fff;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.drone-selectors {
+    display: flex;
+    gap: 8px;
+}
+
+.drone-selector {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.drone-selector:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.drone-selector.active {
+    border-color: #00d4ff;
+    background: rgba(0, 212, 255, 0.2);
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+}
+
+.battery-display {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.battery-bar-container {
+    flex: 1;
+    height: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.battery-bar {
+    height: 100%;
+    transition: width 0.3s ease, background 0.3s ease;
+    border-radius: 8px;
+}
+
+.battery-bar.good {
+    background: linear-gradient(90deg, #4caf50, #8bc34a);
+}
+
+.battery-bar.medium {
+    background: linear-gradient(90deg, #ff9800, #ffc107);
+}
+
+.battery-bar.low {
+    background: linear-gradient(90deg, #f44336, #e91e63);
+    animation: batteryWarning 1s infinite;
+}
+
+@keyframes batteryWarning {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+#batteryText {
+    font-weight: bold;
+    font-size: 1rem;
+    min-width: 50px;
+}
+
+.wind-display {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.wind-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+}
+
+.wind-item .label {
+    color: #aaa;
+}
+
+.wind-item .value {
+    color: #00bcd4;
+    font-weight: bold;
+}
+
+.btn {
+    display: block;
+    width: 100%;
+    padding: 10px 15px;
+    margin-bottom: 8px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+    color: #fff;
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #4a5568, #718096);
+    color: #fff;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #f44336, #e91e63);
+    color: #fff;
+}
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.conflict-warning {
+    background: rgba(255, 152, 0, 0.2);
+    border: 1px solid #ff9800;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 0.8rem;
+    color: #ffb74d;
+    text-align: center;
+    animation: pulse-warning 2s infinite;
+}
+
+@keyframes pulse-warning {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.task-item.pending {
+    border-left: 3px solid #9c27b0;
+}
+
+.task-item.assigned {
+    border-left: 3px solid #2196f3;
+}
+
+.task-item.completed {
+    border-left: 3px solid #4caf50;
+    opacity: 0.7;
+}
+
+.task-type {
+    flex: 1;
+}
+
+.task-priority {
+    color: #ffd700;
+    font-size: 0.8rem;
+}
+
+.task-status {
+    color: #aaa;
+    font-size: 0.8rem;
+}
+
+.camera-container {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    background: #000;
+}
+
+#cameraFeed {
+    display: block;
+    width: 100%;
+}
+
+.instructions {
+    list-style: none;
+    font-size: 0.85rem;
+}
+
+.instructions li {
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.instructions li:last-child {
+    border-bottom: none;
+}
+
+.legend-color {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.leaderboard {
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.leaderboard::-webkit-scrollbar {
+    width: 4px;
+}
+
+.leaderboard::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.leaderboard::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+}
+
+.leaderboard .loading {
+    text-align: center;
+    color: #aaa;
+    font-style: italic;
+}
+
+.leaderboard-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+}
+
+.leaderboard-item .rank {
+    font-weight: bold;
+    color: #ffd700;
+    min-width: 30px;
+}
+
+.leaderboard-item .name {
+    flex: 1;
+    margin: 0 10px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.leaderboard-item .score {
+    color: #00d4ff;
+    font-weight: bold;
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-content h2 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    color: #00d4ff;
+}
+
+.modal-content p {
+    margin-bottom: 20px;
+    color: #aaa;
+}
+
+.result-stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 20px 0;
+}
+
+.result-stat {
+    text-align: center;
+}
+
+.result-stat .label {
+    display: block;
+    color: #aaa;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+.result-stat .value {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #00d4ff;
+}
+
+.result-details {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 15px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.result-details p {
+    margin: 8px 0;
+    color: #ccc;
+}
+
+@media (max-width: 1150px) {
+    .game-area {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .control-panel {
+        width: 100%;
+        max-width: 800px;
+        max-height: none;
+    }
+    
+    .drone-selectors {
+        max-width: 300px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 850px) {
+    #gameCanvas {
+        width: 100%;
+        height: auto;
+        max-width: 600px;
+    }
+    
+    header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .stats {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+}

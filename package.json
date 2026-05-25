@@ -1,0 +1,17 @@
+{
+  "name": "drone-flight-planner-game",
+  "version": "1.0.0",
+  "description": "无人机飞行轨迹规划网页小游戏",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["drone", "game", "canvas", "flight-planner"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2"
+  }
+}

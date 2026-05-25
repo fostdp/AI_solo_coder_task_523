@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>无人机协同飞行规划系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚁 无人机协同飞行规划系统</h1>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="label">时间:</span>
+                    <span id="timer" class="value">0.00s</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">得分:</span>
+                    <span id="score" class="value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">航点:</span>
+                    <span id="waypointCount" class="value">0</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="game-area">
+            <div class="canvas-container">
+                <canvas id="gameCanvas" width="800" height="600"></canvas>
+            </div>
+
+            <div class="control-panel">
+                <h2>控制面板</h2>
+                
+                <div class="control-section">
+                    <h3>游戏状态</h3>
+                    <div id="gameStatus" class="status-badge planning">规划中</div>
+                </div>
+
+                <div class="control-section">
+                    <h3>无人机选择</h3>
+                    <div class="drone-selectors">
+                        <button class="drone-selector active" data-drone="0">无人机 1</button>
+                        <button class="drone-selector" data-drone="1">无人机 2</button>
+                        <button class="drone-selector" data-drone="2">无人机 3</button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>电池电量</h3>
+                    <div class="battery-display">
+                        <div class="battery-bar-container">
+                            <div id="batteryBar" class="battery-bar good" style="width: 100%"></div>
+                        </div>
+                        <span id="batteryText">100%</span>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>风况模拟</h3>
+                    <div class="wind-display">
+                        <div class="wind-item">
+                            <span class="label">风速:</span>
+                            <span id="windSpeed" class="value">0.0 m/s</span>
+                        </div>
+                        <div class="wind-item">
+                            <span class="label">风向:</span>
+                            <span id="windDir" class="value">0°</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>操作按钮</h3>
+                    <button id="startBtn" class="btn btn-primary">▶ 开始飞行</button>
+                    <button id="allocateTasksBtn" class="btn btn-secondary">📋 自动分配任务</button>
+                    <button id="clearWaypointsBtn" class="btn btn-secondary">清除当前航点</button>
+                    <button id="resetBtn" class="btn btn-danger">🔄 重置游戏</button>
+                </div>
+
+                <div class="control-section">
+                    <h3>任务列表</h3>
+                    <div id="taskList" class="task-list"></div>
+                </div>
+
+                <div class="control-section">
+                    <h3>实时图传</h3>
+                    <div class="camera-container">
+                        <canvas id="cameraFeed" width="260" height="200"></canvas>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>图例说明</h3>
+                    <ul class="instructions">
+                        <li><span class="legend-color" style="background: #4caf50"></span> 起点区域</li>
+                        <li><span class="legend-color" style="background: #f44336"></span> 终点区域</li>
+                        <li><span class="legend-color" style="background: #1a1a2e; border: 2px solid #f44336"></span> 障碍物</li>
+                        <li><span class="legend-color" style="background: #ffc107; opacity: 0.5"></span> 禁飞区</li>
+                        <li><span class="legend-color" style="background: #ff9800"></span> 待识别目标</li>
+                        <li><span class="legend-color" style="background: #9c27b0"></span> 任务标记点</li>
+                    </ul>
+                </div>
+
+                <div class="control-section">
+                    <h3>排行榜</h3>
+                    <div id="leaderboard" class="leaderboard">
+                        <p class="loading">加载中...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="resultModal" class="modal hidden">
+            <div class="modal-content">
+                <h2 id="resultTitle">任务完成!</h2>
+                <p id="resultMessage"></p>
+                <div class="result-stats">
+                    <div class="result-stat">
+                        <span class="label">用时:</span>
+                        <span id="resultTime" class="value">0.00s</span>
+                    </div>
+                    <div class="result-stat">
+                        <span class="label">得分:</span>
+                        <span id="resultScore" class="value">0</span>
+                    </div>
+                </div>
+                <div id="resultDetails" class="result-details"></div>
+                <button id="closeModalBtn" class="btn btn-primary">确定</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
